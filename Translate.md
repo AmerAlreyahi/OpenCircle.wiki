@@ -1,0 +1,172 @@
+# Translate
+
+Translate replaces the text on your screen with a translation, in place: the
+original glyphs are erased from the picture and the translation is drawn where
+they were, with matching colour, size and alignment. It is built for games, but
+works on anything you can see.
+
+<p align="center">
+  <img src="images/translate-before-after.png" alt="A page in English before translation, and after: the text is erased and redrawn in Arabic in the same place, with the same layout." width="900"><br>
+  <sub>Before (left) and after (right). The translation takes the original's place.</sub>
+</p>
+
+Three ways in, all from the same bar or keys:
+
+- **Translate** on a selection (the bar, or `Ctrl+Shift+T` for the whole screen).
+- **Live translate** (a Labs feature, unfinished; `Ctrl+Shift+L`, or the bar's button) keeps going as the screen changes.
+- **Select text**, then Translate, for only the words you picked.
+
+## How it works
+
+1. OpenCircle captures the screen.
+2. Text is read on your PC (OCR).
+3. The text is translated in sentence-sized blocks, by your AI provider or
+   offline on your PC (see [Engines](#engines)). With AI, only text goes
+   out, not the picture.
+4. The original text is erased and the translation is drawn over the result.
+   Names and items that the game shows in a highlight colour keep that colour
+   when the AI marks them.
+
+## Languages
+
+Pick the languages in **Settings → Translate**: **Source** (what the text on
+screen is in; *Detect automatically* is the default) and **Target** (what it
+is translated into; Arabic is the default). Right-to-left targets (Arabic,
+Persian, Urdu, Hebrew) are laid out right-aligned.
+
+While translating, the pill at the top shows the pair (*Detect → Arabic*);
+click either side to switch for this session, with your recent picks first
+and a search field for the rest. Live translate's controller has the same
+picker.
+
+Reading the text (OCR) needs a model for the source's script. English is
+the default; the first time you pick a source in another script,
+OpenCircle asks before downloading its model (about 8 MB; Chinese and
+Japanese about 17 MB):
+
+| Script | Source languages |
+|---|---|
+| English | English (also *Detect automatically*) |
+| Latin | French, German, Spanish, Portuguese, Italian, Dutch, Polish, Turkish, Indonesian, Vietnamese |
+| Arabic | Arabic, Persian, Urdu |
+| Cyrillic | Russian, Ukrainian |
+| Chinese and Japanese | Chinese (Simplified, Traditional), Japanese |
+
+*Detect automatically* reads with the English model; when the result looks
+wrong (lines it couldn't read, or not in its script), it tries the other
+models you have downloaded and keeps the best. So pick a source in another
+script once (its model is then on your PC) and detection finds it from then
+on. Hebrew, Hindi, Thai and Korean can be targets but not sources yet.
+
+## Engines
+
+Choose one in **Settings → Translate → Engine**.
+
+- **Offline** (the default) needs no key and no account, and nothing leaves your PC. It is a
+  small neural translation model (OPUS-MT, by the University of Helsinki) that
+  runs on your CPU: about a third of a second for 20 game lines, fast enough
+  for live mode. It is more literal than AI, can miss the game meaning of a
+  word ("Quit" as in leaving, "pelts"). One model per direction; the
+  first time you use a direction, OpenCircle asks before downloading it
+  (about 108-116 MB, plus the text-recognition files if they are missing,
+  checked against pinned checksums). Most come from Hugging Face; the direct
+  Arabic ones (below) come from
+  [AmerAlreyahi/OpenCircle-models](https://github.com/AmerAlreyahi/OpenCircle-models)
+  on GitHub. Licences and credits
+  are in [NOTICE](https://github.com/AmerAlreyahi/OpenCircle/blob/main/docs/NOTICE.md). The decoders are the lighter build (about a third less memory
+  per pair); a pair you downloaded earlier keeps working and switches to the
+  lighter one at its next download. A download that hits a server error or a
+  dropped connection retries by itself and resumes where it stopped.
+
+  | From | Into |
+  |---|---|
+  | English | Arabic, French, Spanish, German, Russian, Chinese (Simplified), Italian, Dutch, Ukrainian, Hindi, Indonesian, Vietnamese |
+  | Arabic, French, Spanish, German, Russian, Italian, Dutch, Ukrainian, Polish, Hindi, Indonesian, Vietnamese, Thai, Korean, Chinese, Japanese | English |
+  | Spanish | French, German, Italian, Russian |
+  | French | Spanish, German, Russian |
+  | German | Spanish, French |
+  | Italian | Spanish, French |
+  | Russian | Spanish, French, Ukrainian |
+  | Ukrainian | Russian |
+  | Dutch | French |
+  | French, Spanish | Arabic |
+  | Arabic | French, Spanish, German |
+
+  The last two rows are direct models we converted ourselves, so these pairs
+  take one model instead of two through English: about twice as fast, and as
+  good as or better than going through English on our test pages.
+  Other pairs go through English when both halves exist (for example Italian
+  into Arabic: Italian to English, then English to Arabic): two models, a bit
+  slower and a little looser. A pair with no way offline (for example into
+  Korean or from Portuguese) is not available offline: OpenCircle says so and
+  offers AI (it never sends the text anywhere you didn't choose). With *Detect
+  automatically*, the direction follows the script of the text it read; Latin
+  text is told apart by its common words (English, Spanish, French or German).
+  Detecting needs no download: only the translation model does.
+
+- **AI** uses the provider from [AI setup](AI-setup). It is best at context and
+  at marking names in their highlight colour; with a local model it stays on your
+  PC. Pick it in **Settings → Translate → Engine**. If no AI provider with a key
+  is set up, OpenCircle translates offline instead, so live translate works
+  without a key.
+
+Offline, a highlighted name inside a line is drawn in the line's colour: the
+model can't say which translated words are the name. A line drawn entirely
+in a highlight colour keeps it.
+
+Explain on a word card always asks your AI provider.
+
+## Subtitles, addresses and small text
+
+- Big outlined subtitles (a film's or a game's: white or yellow with a dark
+  outline over a moving picture) are erased as a whole, not in slivers, and the
+  translation is drawn at the subtitle's size. Lines a subtitle splits in two
+  are joined before they are translated.
+- A browser's address bar, file names and e-mail addresses are left exactly as
+  they are, and a lone letter (an icon read as "X") is not translated.
+
+## One-shot
+
+Press `Ctrl+Shift+T`. The whole screen is translated at once and shown in
+place. `Esc` closes it.
+
+- **Hold `Alt`** to peek at the original; release to see the translation again.
+- **Click a translated block** to open a card with the meaning, the
+  translation, and a one-line explanation in the context of the scene. Press
+  `A` there to continue as an AI chat.
+
+## Live
+
+Press `Ctrl+Shift+L` to turn live translate on or off. A click-through,
+always-on-top layer re-captures about once a second and re-translates only the
+text that changed, so game input is never blocked. A small status pill shows
+the language pair. If a model the languages need isn't on your PC yet, the
+live controller asks first (with the download size) and live translate
+starts once it is downloaded.
+
+- **Windows:** the layer is excluded from its own captures.
+- **Linux/X11:** supported; the layer is click-through, and OpenCircle guards
+  against reading its own output.
+- **Wayland:** compositors generally do not allow such an overlay, so each press
+  of the shortcut translates once instead.
+
+## The game must be borderless or windowed
+
+No application can draw over a game in exclusive fullscreen. Switch the game to
+borderless ("fullscreen windowed") or windowed mode for live translate and
+for the translation to appear over it.
+
+## Limits
+
+- Very large erased areas over busy art can show smudges; translation quality
+  depends on the OCR and on the model you use.
+- Drawing a translation in a script OpenCircle doesn't bundle a font for
+  (Cyrillic, Chinese, Japanese, Thai, ...) uses your system's fonts. Windows
+  has them; on Linux install a font for that script (for example Noto Sans
+  CJK).
+- With AI, the text it read is sent to your AI provider. Use the offline
+  engine or a local model to keep everything on your PC.
+
+
+---
+*This page is generated from [docs/translate.md](https://github.com/AmerAlreyahi/OpenCircle/blob/main/docs/translate.md). Edit it there; changes made here are overwritten.*

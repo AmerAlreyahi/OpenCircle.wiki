@@ -1,0 +1,73 @@
+<p align="center">
+  <img src="../images/snip-toolbar.png" alt="Snip: an area of a page is picked, with an arrow drawn on it and the grouped toolbar below." width="800">
+</p>
+
+# Snip
+
+Take a screenshot, mark it up, and paste it into an AI chat or any app in seconds.
+
+## How to
+
+1. Press `Alt+A`. The screen freezes and a glow round its edge shows it is captured.
+2. Hover a window and click it, or drag to draw your own area. `Enter` takes the full screen.
+3. The toolbar opens beside the picked area. Nothing is copied until you press `Ctrl+C` or **Copy** (Settings > Snip > **Copy when picked** copies at the pick).
+4. Mark it up if you like: click a tool, then drag on the picture.
+5. Press **Copy** to copy it again with your marks, or **Save** to write it to a file. `Esc` closes the toolbar.
+
+## Shortcuts
+
+| Shortcut | What it does |
+|---|---|
+| `Alt+A` | Start Snip (change it in Settings > Shortcuts) |
+| `Enter` / `Shift+Enter` | Full screen of the pointer's screen / all screens as one picture |
+| Arrow keys | Nudge the area (`Shift` = 10 px, `Ctrl`+arrows resize) |
+| `V` `A` `P` `T` `B` | Select, Arrow, Pen, Text, Blur |
+| `Ctrl+C` / `Ctrl+S` | Copy / Save |
+| `Ctrl+Z` / `Ctrl+Shift+Z` | Undo / Redo |
+| `Ctrl+Enter` | Add to steps |
+| `Esc` | Clear the area, then close |
+
+All tool keys are in [Snip and annotate](Snip-and-annotate).
+
+## More than a screenshot
+
+<p align="center">
+  <img src="../images/snip-more.png" alt="The More menu: Long capture, Add to steps, Pin to screen, Share, Colour picker, Screen ruler." width="800">
+</p>
+
+- **Long capture** for a page taller than the screen. Pick the area, then **More > Long capture** and scroll the page yourself; OpenCircle stitches it into one tall image and shows the page so far beside the area. **Copy** or **Save** finishes it.
+
+<p align="center">
+  <img src="../images/long-capture.png" alt="Long capture in progress: the area is on the left, the page so far is shown as a narrow picture at the right with its height." width="800">
+</p>
+
+- **Steps** (**More > Add to steps**) puts a capture on a slim strip at the screen edge so you can go to another window and snip the next step. **Copy all** puts every step on the clipboard as one numbered image.
+
+<p align="center">
+  <img src="../images/steps-strip.png" alt="The Steps strip with three numbered thumbnails and a Copy all button." width="420">
+</p>
+
+- **Colour picker** (click copies `#RRGGBB`) and **Screen ruler** (measure in real pixels) are in More and can have their own shortcut.
+- **Pin to screen** keeps the picture on top of your windows. **Share** opens Windows' share sheet.
+- **Blur** is a fine pixel mosaic that hides text for good. **Redact** is a solid box.
+
+## Tips
+
+- Copy and Save keep the capture's original size. **Settings > Snip** can scale the long edge down instead, set a timer, or draw the mouse pointer in.
+- Drag the size chip on the toolbar into any app to drop the picture there.
+- If `Alt+A` is taken by another app (some screenshot tools use it), give Snip another key in Settings > Shortcuts.
+
+## Limits
+
+- Picking a window by hovering and Long capture are not offered on Wayland; drag an area instead. See [Linux notes](Linux-notes).
+- Share is Windows only.
+- Long capture scrolls down only, and an area across screens is captured on the screen that holds most of it.
+- Steps hold up to 12 captures and live in memory only.
+
+---
+
+[Previous: Save and copy](Save-and-copy) · [Next: Install OpenCircle](Install-OpenCircle) · [All features](Home) · [Back to README](https://github.com/AmerAlreyahi/OpenCircle/blob/main/README.md)
+
+
+---
+*This page is generated from [docs/features/snip.md](https://github.com/AmerAlreyahi/OpenCircle/blob/main/docs/features/snip.md). Edit it there; changes made here are overwritten.*
