@@ -7,9 +7,9 @@ The Song search shortcut is hidden (not registered) until you turn Song search o
 
 | Action | Default | What it does |
 |---|---|---|
-| Circle to search | `Ctrl+Shift+Space` | Freeze the screen, then select and act |
+| Circle to Search | `Ctrl+Shift+Space` | Freeze the screen, then select and act |
 | Translate full screen | `Alt+Shift+T` | Translate the whole screen at once |
-| Explain with AI | `Ctrl+Shift+E` | Circle something; the AI explains it |
+| Ask AI | `Ctrl+Shift+E` | Circle something; the AI explains it |
 | Copy text | `Ctrl+Shift+X` | Circle something; its text is copied |
 | Search in browser | unset | Circle something; it opens in Google Lens in your browser |
 | Snip | `Alt+A` | Hover a window and click, or drag an area; `Enter` = full screen |
@@ -38,7 +38,7 @@ Snip also opens from the tray menu (**Snip**), the bar's Snip button, and with
 no combination is free on every PC; give them one in **Settings > Shortcuts**.
 While Snip is open: `Enter` full screen (`Shift+Enter` all screens), `Esc` clears
 the area and then closes, arrows nudge the area. After a pick: `Ctrl+C` copies,
-`Ctrl+S` saves, `Ctrl+Z` / `Ctrl+Shift+Z` undo / redo, `Ctrl+V` pastes the clipboard's text
+`Ctrl+S` saves, `Ctrl+Z` undo, `Ctrl+Y` or `Ctrl+Shift+Z` redo, `Ctrl+V` pastes a picture on the clipboard as an image, else its text
 (into the text being typed, else as a new text), `Ctrl+Enter` adds to steps, `Ctrl+P` pins. The tool keys are in
 [Snip and annotate](Snip-and-annotate).
 
@@ -80,7 +80,7 @@ Snip then opens as it does from `Alt+A`.
 
 While the overlay is open: `Esc` closes, `Enter` runs the default action
 (Search unless you changed it in **Settings → General**), and the action keys
-are `L` Search in browser, `A` Ask AI, `T` Copy text, `E` Snip, `R` Translate.
+are `L` Search in browser, `A` Ask AI, `T` Copy text, `E` Snip, `R` Translate (hover a bar button to see its key; after you select, a hint at the top shows `Ctrl+C` copy and `Ctrl+S` save).
 
 **Selection box.** After you draw, the box can be moved (drag inside it, not over
 text; `Alt`+drag moves it over text), resized by its edges and corners, and

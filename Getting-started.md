@@ -30,7 +30,7 @@ in **Settings > General**.
 ## First run
 
 A short setup asks your language first (it becomes the translate target, and
-the step names the offline model your first translation downloads; pick
+the step names the local model your first translation downloads; pick
 Arabic and the rest of the setup, and the app, turn Arabic at once), then shows
 your shortcut, an optional AI provider, a theme (12 to pick from) and whether
 OpenCircle starts with Windows. On Linux under Wayland it also asks the desktop
@@ -142,7 +142,7 @@ on (the default) the selected area goes with it; off sends only your question.
   still work. Ask a follow-up and the chat pins: it is its own window, the
   overlay closes by itself, and the chat stays open above other apps; a new
   capture asks into the same chat. The pin button in the header unpins and
-  closes it. **Settings > Ask AI > AI chat stays open** changes this.
+  closes it. The first time, a small pill says "Pinned · the chat stays open over your apps". **Settings > Ask AI > AI chat stays open** changes this.
 - **Model** in Settings > Ask AI lists each provider's current models, with the
   provider's own Free or Paid tag where it publishes one; **Load models** asks
   the provider for its full list (with your key, only on that click).
@@ -162,7 +162,7 @@ on (the default) the selected area goes with it; off sends only your question.
 Pick the languages in **Settings > Translate**. The target is the language you
 chose in the first-run setup. The translate pill's Snip button takes the
 translated page into Snip.
-Translation runs on your PC by default (Settings > Translate > Engine: Offline); choose AI there to send page text to your AI provider. See [Translate](Translate).
+Translation runs on your PC by default (Settings > Translate > Engine: Local); choose AI there to send page text to your AI provider. See [Translate](Translate).
 
 ## Snip and annotate
 
@@ -250,11 +250,10 @@ crashes the app. API keys are never in this file.
   `libayatana-appindicator3-1`, Fedora: `libayatana-appindicator-gtk3`). The
   shortcuts and `opencircle capture` still work.
 - **Something broke.** OpenCircle keeps a small log on your PC (see
-  [Privacy](Privacy)). The **Something not working?** card near the top of
-  **Settings > About** has **Copy diagnostics**, which puts a report
-  (no keys, no folders) on your clipboard, and **Report a problem** opens a
-  pre-filled GitHub issue in your browser (also at the foot of the Settings
-  sidebar). Nothing is sent by OpenCircle.
+  [Privacy](Privacy)). The **Report a problem** item at the foot of the Settings
+  sidebar opens a small window with **Copy diagnostics**, which puts a report
+  (no keys, no folders) on your clipboard, and **Report a problem**, which opens a
+  pre-filled GitHub issue in your browser. Nothing is sent by OpenCircle.
 
 
 ---

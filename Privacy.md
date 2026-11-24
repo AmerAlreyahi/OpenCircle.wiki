@@ -14,7 +14,7 @@ Every network action is something you start.
 | Ask AI with **Web search** on (an AI provider; the chat asks once, **Settings > Ask AI > Web search** changes it) | The search words the AI picks (never your screen or your chat); then the pages it opens from those results or from links you wrote | DuckDuckGo, then Wikipedia's API if DuckDuckGo has no answer; the result pages' own sites (public addresses only). No account, no key |
 | Click **Connect OpenRouter** in Settings > Ask AI | Nothing of your screen or chats: your browser signs in at OpenRouter, then OpenCircle exchanges the one-time code for your key | OpenRouter (`openrouter.ai`), only on that click; the key goes to your system keyring |
 | Translate with AI (only if you pick **AI** as the engine in Settings > Translate) | The text read from the screen (text only, not the image) | The AI provider you configured |
-| Translate with the **Offline** engine (the default) | Nothing. The model runs on your PC | Nobody |
+| Translate with the **Local** engine (the default) | Nothing. The model runs on your PC | Nobody |
 | Translate with the **Online** engine (only when you pick **Online** as the engine in Settings > Translate; one-shot Translate only) | The text read from the screen (text only, not the image) | Google (its free web translator, `translate.googleapis.com`; unofficial: when it doesn't answer, the offline model translates) |
 | Select text for the first time, after you agree (Linux; on Windows only when Windows has no text recognizer for your languages, or for Arabic; Settings > Text reading > Engine chooses) | Nothing of yours. It downloads the text reader (about 30 MB). On Windows, text is otherwise read by Windows' own built-in OCR, on your PC | GitHub (ONNX Runtime releases and the oar-ocr model release), checked against pinned checksums |
 | Translate offline for the first time, after you agree | Nothing of yours. It downloads the translation model (about 120 MB, plus the OCR files if missing) | Hugging Face (a pinned commit of the OPUS-MT encoders and tokenizers) and GitHub (the lighter decoders, the five direct Arabic models and the two Portuguese ones, from `github.com/AmerAlreyahi/OpenCircle-models`, and the OCR files), checked against pinned checksums |
@@ -51,7 +51,7 @@ only to the server of the provider it belongs to. A remote server must use `http
   `OpenCircle/mt` (one `OptimaMT-<from>-<into>` folder per translation pair)
   and `OpenCircle/ocr` in your local data folder, until you delete them or
   you uninstall and remove your data.
-- **Copy diagnostics / Report a problem** (Settings > About). *Copy
+- **Copy diagnostics / Report a problem** (the Report a problem window at the foot of the Settings sidebar). *Copy
   diagnostics* puts a report on your clipboard (version, Windows build,
   screens, a settings summary without keys or folders, which experiments are
   on, and the last 50 log lines) for you to paste where you choose. *Report a
