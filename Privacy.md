@@ -8,11 +8,12 @@ Every network action is something you start.
 | When you... | What is sent | To whom |
 |---|---|---|
 | Press **Search in browser** | The selected area, as an image; for selected text, only the text | Google Lens (or Google Search for text), in your default browser. The image goes straight from your browser to Lens (the browser you set as default); no image-hosting service is involved. A selection of one plain colour is never sent. |
-| Ask AI / Explain with **Browser** (Settings > Ask AI; the default, no key): press `Enter` in the bar's AI field | **Include screen on** (the default) and something selected: the circled picture (the crop, as at **Search in browser**) and your question. **Include screen off**, or nothing selected: only your question. No text read from your screen is added. | Google, in your default browser. With the picture: OpenCircle hands your browser a one-time local page and your browser posts the picture and the question to Google Lens. Without it: Google AI Mode opens with the question in the address. Only when you press `Enter`; nothing is sent by OpenCircle itself. |
-| Ask AI / Explain, with an **AI provider** (Settings > Ask AI) | Your question; the selected area as an image only while **Include screen** is on (turn it off and no image is sent). Snip's **More > Ask AI** sends the picked area with your marks on it (blurred and redacted parts stay hidden). A chat sends the last 20 messages in full plus one short summary of older ones, which your own provider writes. The whole chat is never sent | The AI provider you configured (or your local server) |
-| Click **Load models from** (your provider) in Settings > Ask AI > Model | Your key, to ask for the provider's list of models; nothing of your screen or chats | That provider only, only on that click |
-| Ask AI with **Web search** on (an AI provider; the chat asks once, **Settings > Ask AI > Web search** changes it) | The search words the AI picks (never your screen or your chat); then the pages it opens from those results or from links you wrote | DuckDuckGo, then Wikipedia's API if DuckDuckGo has no answer; the result pages' own sites (public addresses only). No account, no key |
-| Click **Connect OpenRouter** in Settings > Ask AI | Nothing of your screen or chats: your browser signs in at OpenRouter, then OpenCircle exchanges the one-time code for your key | OpenRouter (`openrouter.ai`), only on that click; the key goes to your system keyring |
+| Ask AI / Explain with **Browser** (Settings > AI and Search; the default, no key): press `Enter` in the bar's AI field | **Include screen on** (the default) and something selected: the circled picture (the crop, as at **Search in browser**) and your question. **Include screen off**, or nothing selected: only your question. No text read from your screen is added. | Google, in your default browser. With the picture: OpenCircle hands your browser a one-time local page and your browser posts the picture and the question to Google Lens. Without it: Google AI Mode opens with the question in the address. Only when you press `Enter`; nothing is sent by OpenCircle itself. |
+| Ask AI / Explain, with an **AI provider** (Settings > AI and Search) | Your question; the selected area as an image only while **Include screen** is on (turn it off and no image is sent). Snip's **More > Ask AI** sends the picked area with your marks on it (blurred and redacted parts stay hidden). A chat sends the last 20 messages in full plus one short summary of older ones, which your own provider writes. The whole chat is never sent | The AI provider you configured (or your local server) |
+| Click **Load models from** (your provider) in Settings > AI and Search > Model | Your key, to ask for the provider's list of models; nothing of your screen or chats | That provider only, only on that click |
+| Ask AI with **Web search** on (an AI provider; the chat asks once, **Settings > AI and Search > Web search** changes it) | The search words the AI picks (never your screen or your chat); then the pages it opens from those results or from links you wrote | DuckDuckGo, then Wikipedia's API if DuckDuckGo has no answer; the result pages' own sites (public addresses only). No account, no key |
+| Click **Sign in with OpenRouter** in Settings > AI and Search | Nothing of your screen or chats: your browser signs in at OpenRouter, then OpenCircle exchanges the one-time code for your key | OpenRouter (`openrouter.ai`), only on that click; the key goes to your system keyring |
+| Record video or audio (`Alt+Shift+R` / `Alt+Shift+M`) | Nothing. Recordings stay on your PC; the microphone and PC sound go into a recording only while they are on | Nobody |
 | Translate with AI (only if you pick **AI** as the engine in Settings > Translate) | The text read from the screen (text only, not the image) | The AI provider you configured |
 | Translate with the **Local** engine (the default) | Nothing. The model runs on your PC | Nobody |
 | Translate with the **Online** engine (only when you pick **Online** as the engine in Settings > Translate; one-shot Translate only) | The text read from the screen (text only, not the image) | Google (its free web translator, `translate.googleapis.com`; unofficial: when it doesn't answer, the offline model translates) |
@@ -62,16 +63,27 @@ only to the server of the provider it belongs to. A remote server must use `http
 - **AI chat history.** Chats are saved on this PC in `opencircle.db` (SQLite) in
   your local data folder. Text only: screenshots are never written (a chat shows
   "Screenshot not kept"), though a crop's size may be kept as text. The newest
-  100 chats are kept. **Settings > Ask AI > Keep chat history** is on by default;
+  100 chats are kept. **Settings > AI and Search > Keep chat history** is on by default;
   turning it off deletes the saved chats. Delete one chat, or **Clear all**, from
   the chat's History drawer. Nothing in it is sent anywhere except as the
   context described above.
 - **Captures** are kept in memory. A screenshot is written to disk only when
   you press Save and choose a place. **Steps** and a long capture's pieces are
   memory only too. Copying puts the picture on the clipboard, where other apps
-  (and Windows' clipboard history) can see it. **Settings > History > Recent
-  captures** (off by default) keeps the last 20 on this PC; turning it off
-  deletes them.
+  (and Windows' clipboard history) can see it. **Settings > Privacy & data >
+  Recent captures** (off by default) keeps the last 20 on this PC; turning it
+  off deletes them.
+- **Recordings.** A recording is too large for memory, so it is written to a
+  temporary file in `recordings-tmp/` inside your local data folder while it
+  runs. Your microphone and PC sound go into it only while they are on, and any
+  area or app window you hide is painted out in every frame before the encoder
+  sees it, so the file never holds the hidden pixels. When you press Stop, the
+  file moves to `Videos/OpenCircle` (video) or `Music/OpenCircle` (audio) by default in your
+  system folders (changeable in Settings > Capture > Saving), unless you turned off **Settings > Capture > Saving > Save recordings
+  when they stop**; then **Save** does it. Nothing is uploaded. A recording you
+  close without saving moves to Recent captures when that is on, or is deleted
+  after a short **Undo** pill when it is off; **Delete** removes it at once. A
+  file a crash left behind is cleaned up or offered on the next start.
 - **Lens page.** The web page that carries the image to Lens (and, for Ask AI
   in the browser, your question) is never written to disk: OpenCircle serves it
   from memory to your browser once, on this PC only (127.0.0.1, a random port
@@ -101,7 +113,7 @@ only to the server of the provider it belongs to. A remote server must use `http
 ## Offline use
 
 Circle, select text and offline translation (after their one-time downloads),
-Copy, Save and Snip (long capture, steps, colour picker, ruler) work with no network. Search, Ask AI and AI translation need
+Copy, Save, Snip (long capture, steps, colour picker, ruler) and video / audio recording work with no network. Search, Ask AI and AI translation need
 one; a local model removes the need for the last two (the browser provider
 always needs the web).
 

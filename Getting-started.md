@@ -23,7 +23,7 @@ page (see the [README](https://github.com/AmerAlreyahi/OpenCircle/blob/main/READ
 - **Windows, no install:** `OpenCircle-<version>-x64-portable.exe` runs as it is.
 - **Linux (preview):** install the `.deb` or `.rpm`, or run the `.AppImage`.
 
-OpenCircle lives in the system tray. Left-click its icon to open Settings; right-click for the menu (Circle to Search, Translate screen, Snip, Settings, Quit). Starting it again while it runs hands the
+OpenCircle lives in the system tray. Left-click its icon to open Settings; right-click for the menu (Circle to Search, Translate screen, Snip, Record video, Record audio, Studio, What can I do?, Settings, Quit). Starting it again while it runs hands the
 request to the running copy. It starts with Windows by default; turn that off
 in **Settings > General**.
 
@@ -63,7 +63,7 @@ only.
 3. Choose in the bottom bar: **Search in browser**, **Copy text**,
    **Translate**, or ask OpenCircle AI. `Esc` closes everything.
 
-Settings > Look & behaviour can change this: keep the shape you drew instead of
+Settings > Circle to Search can change this: keep the shape you drew instead of
 a box. Nothing is sent until you pick an action.
 
 <p align="center">
@@ -139,13 +139,13 @@ on (the default) the selected area goes with it; off sends only your question.
 
 - With no key, the question opens in your browser: with the circled picture
   through Google Lens (Include screen on), or in Google AI Mode (off).
-- With a provider set up (Settings > Ask AI), the answer streams into a chat card
+- With a provider set up (Settings > AI and Search), the answer streams into a chat card
   with markdown. The bar stays beside the open chat, so Translate and Copy text
   still work. Ask a follow-up and the chat pins: it is its own window, the
   overlay closes by itself, and the chat stays open above other apps; a new
   capture asks into the same chat. The pin button in the header unpins and
-  closes it. The first time, a small pill says "Pinned · the chat stays open over your apps". **Settings > Ask AI > AI chat stays open** changes this.
-- **Model** in Settings > Ask AI lists each provider's current models, with the
+  closes it. The first time, a small pill says "Pinned · the chat stays open over your apps". **Settings > AI and Search > AI chat stays open** changes this.
+- **Model** in Settings > AI and Search lists each provider's current models, with the
   provider's own Free or Paid tag where it publishes one; **Load models** asks
   the provider for its full list (with your key, only on that click).
 - If the provider answers with an error, a calm card says what happened in a
@@ -153,7 +153,7 @@ on (the default) the selected area goes with it; off sends only your question.
   another model, Check the key, Retry).
 - Each provider has its own key, kept in the system keyring and shown as dots.
 - Chats are saved on this PC as text (never screenshots). The drawer's History
-  lists them; delete one or clear all. **Settings > Ask AI > Keep chat history**
+  lists them; delete one or clear all. **Settings > AI and Search > Keep chat history**
   turns saving off and deletes the saved chats. See [AI setup](AI-setup).
 
 ## Translate
@@ -193,11 +193,16 @@ Details: [Snip and annotate](Snip-and-annotate).
 
 ## Customize
 
-**Settings > Look & behaviour**:
+**Settings > Circle to Search**:
 
 - **Selection**: snap to a box, or keep the shape you drew.
+- **Text reading**: choose the text-reading engine and options.
 
-**Settings > Appearance** has 12 themes (pick a card: it sets the theme and its light or dark mode; until you pick one, OpenCircle follows Windows) and the Active Look screen borders shown while OpenCircle is open (Sapphire Glow is the default; the same colours outline a snip area), or Custom: your own colours, glow, dim, corners and a screen edge per mode.
+**Settings > Appearance** has 12 theme cards (pick a card: it sets the theme and its light or dark mode; until you pick one, OpenCircle follows Windows) and the Active Look screen borders shown while OpenCircle is open (Sapphire Glow is the default; the same colours outline a snip area), or Custom: your own colours, glow, dim, corners and a screen edge per mode.
+
+**Settings > General > Tips**: turn one-time hints on or off (**Show tips**), or open the **What can I do?** card (also opened by `F1` in any OpenCircle window, or from the tray menu).
+
+Feature pages in Settings open with a live preview clip at the top; click **Bigger** for a larger view. **Settings > Translate** lists your installed language pairs with **Update** and **Add a language pair**.
 
 <p align="center">
   <img src="images/settings-appearance.png" alt="Settings > Appearance: 12 theme cards and the Active Look screen borders, Sapphire Glow marked Default." width="700">
@@ -233,9 +238,7 @@ looked; **Check now** looks at once, on request.
 
 ## Settings and config file
 
-Settings (tray icon, left-click) has a sidebar with General, Appearance, Look & behaviour, Ask AI, Text reading (Windows), Translate,
-Snip, History, Shortcuts, Privacy, About and Labs (Song search appears
-once switched on in Labs). It works with the keyboard too: `Tab` / `Shift+Tab` move through the
+Settings (tray icon, left-click) has a title bar with search (`Ctrl+K` or `Ctrl+F`), a collapsible sidebar (`Ctrl+B`), and page cards for General, Appearance, Circle to Search (with Text reading), AI and Search, Translate, Capture (Snip, Video, Audio and Studio tabs), Shortcuts, Privacy & data (with History), Extensions, About and Labs. It works with the keyboard too: `Tab` / `Shift+Tab` move through the
 sidebar and the page, `Enter` / `Space` press, the arrow keys change a choice, `Esc` closes a menu or
 a question. It writes a plain TOML file you may
 also edit by hand:

@@ -58,6 +58,23 @@ XWayland (GNOME, KDE and most wlroots desktops run it); without XWayland the
 tray is the only sign. Long capture needs a ScreenCast portal of version 4 or
 later and GStreamer's PipeWire plugin; without them its button is dimmed.
 
+### Screen and audio recording
+
+- **X11:** captures the picked area or screen directly through shared memory.
+- **Wayland (GNOME):** streams through the desktop's ScreenCast portal (the
+  same screen-share dialog remembered after you allow it once; needs
+  GStreamer's PipeWire plugin (Debian/Ubuntu: `gstreamer1.0-pipewire`)).
+- **Whole-screen recording:** because Linux cannot hide OpenCircle's floating
+  bar from a full-screen capture, the bar steps into the tray icon (red dot and
+  live time) and its menu (**Pause / Resume**, **Stop**, **Discard**, **Mic**).
+- **Codecs (GStreamer):** video records as MP4 (`x264enc`, `mp4mux`,
+  `opusenc`) when `x264enc` is installed, else WebM (`vp8enc`,
+  `webmmux`, `opusenc`); audio-only records as `.ogg` (`opusenc`,
+  `oggmux`). If a required GStreamer plugin is missing, OpenCircle names the
+  missing plugins in its error card.
+- **Live pin click-through:** click-through (holding `Ctrl` to interact) is
+  Windows only; on Wayland pins stay clickable as before.
+
 ### KDE Plasma
 
 On KDE Plasma (X11 and Wayland) OpenCircle registers every shortcut with KDE's own
@@ -113,7 +130,7 @@ does nothing until you free it with `gsettings`: see
   GNOME decides whether it stays above other windows.
 - A shortcut pressed in GNOME's Activities overview first closes the overview,
   then opens the overlay with the keyboard (about a quarter of a second later).
-- The Snip timer (Settings > Snip) shows no countdown on Wayland: the frozen
+- The Snip timer (Settings > Capture > Snip) shows no countdown on Wayland: the frozen
   screen closes, and the capture comes when the time is up.
 - Circle to Search takes about half a second to appear (the portal screenshot),
   and reading text uses the downloaded reader, so a full page can take around ten

@@ -13,12 +13,20 @@ The Song search shortcut is hidden (not registered) until you turn Song search o
 | Copy text | `Ctrl+Shift+X` | Circle something; its text is copied |
 | Search in browser | unset | Circle something; it opens in Google Lens in your browser |
 | Snip | `Alt+A` | Hover a window and click, or drag an area; `Enter` = full screen |
+| Record video | `Alt+Shift+R` | Pick an area, window or screen, then record video; the same key stops and saves |
+| Record audio | `Alt+Shift+M` | Start an audio-only recording right away; the same key stops and saves |
 | Colour picker | unset | Pick a colour from anywhere on screen |
 | Screen ruler | unset | Measure distances on screen |
-| Live pin (Labs) | unset | Pin a window's area, updating live |
+| Live pin (Labs) | unset | Pin a window's area, updating live (Windows: clicks pass through; hold `Ctrl` to use it) |
+
+In any OpenCircle window: `F1` opens the **What can I do?** card (the core
+features with your own keys; `Esc` closes it). The tray menu has it too.
+
+In Settings: `Ctrl+K` (or `Ctrl+F`) searches settings; `Ctrl+B` collapses or
+expands the sidebar.
 
 In the AI chat: `Ctrl+=` larger text, `Ctrl+-` smaller, `Ctrl+0` back to 100 %
-(also **Settings > Ask AI > Chat text size**); `Ctrl+C` copies selected text.
+(also **Settings > AI and Search > Chat text size**); `Ctrl+C` copies selected text.
 
 Snip is one row in **Settings > Shortcuts**; there are no separate region,
 window and full-screen rows (older entries in a config still work: see below).
@@ -36,8 +44,7 @@ chose yourself stays. On KDE Plasma, which remembers a key it already stored, ch
 Snip also opens from the tray menu (**Snip**), the bar's Snip button, and with
 `opencircle run snip`. The colour picker and ruler have no default key, because
 no combination is free on every PC; give them one in **Settings > Shortcuts**.
-While Snip is open: `Enter` full screen (`Shift+Enter` all screens), `Esc` clears
-the area and then closes, arrows nudge the area. After a pick: `Ctrl+C` copies,
+In the capture widget, `P`, `V` and `A` choose Picture, Video or Audio and `Tab` goes to the next (after a pick the same letters are the tool keys). While Snip is open: `Enter` full screen (`Shift+Enter` all screens), `Esc` steps back one level (a drag is cancelled, a chosen Video or Audio mode goes back to the pick, the 3-2-1 goes back to the pick, a plain pick screen closes), arrows nudge the area. After a pick: `Ctrl+C` copies,
 `Ctrl+S` saves, `Ctrl+Z` undo, `Ctrl+Y` or `Ctrl+Shift+Z` redo, `Ctrl+V` pastes a picture on the clipboard as an image, else its text
 (into the text being typed, else as a new text), `Ctrl+Enter` adds to steps, `Ctrl+P` pins. The tool keys are in
 [Snip and annotate](Snip-and-annotate).
@@ -46,7 +53,7 @@ the area and then closes, arrows nudge the area. After a pick: `Ctrl+C` copies,
 `Print Screen` for its own screen capture. To use `Print Screen` anyway, give
 Snip that key in **Settings > Shortcuts**, then free it in Windows Settings >
 Accessibility > Keyboard: turn off **Use the Print screen key to open screen
-capture**, and restart OpenCircle. Settings > Snip shows a note with a button
+capture**, and restart OpenCircle. Settings > Capture > Snip shows a note with a button
 for this when Snip is on `Print Screen` and Windows holds the key. If `Alt+A`
 is already taken by another app (some screenshot tools use it), the shortcut may
 not register: give Snip another key; the rest keep working.
@@ -123,7 +130,7 @@ file:
 
 ```toml
 [[quick_actions]]
-action = "copy_text"        # translate | ai_explain | copy_text | lens | snip | colour_picker | ruler | live_pin | song_search | ai | text | edit | copy | save
+action = "copy_text"        # translate | ai_explain | copy_text | lens | snip | record-video | record-audio | colour_picker | ruler | live_pin | song_search | ai | text | edit | copy | save
 shortcut = "Ctrl+Shift+X"   # "" = not bound
 target = "circle"           # full_screen | circle | last_region | window
 live = false                # translate only: keep translating
