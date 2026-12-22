@@ -198,6 +198,10 @@ ready to paste into an AI chat.
 
 Details: [Snip and annotate](Snip-and-annotate).
 
+**Just want the whole screen?** Press `Alt+Shift+S`: the screen under the mouse
+is saved to your save folder, with nothing to pick (on Wayland: all screens, as
+one picture).
+
 ## Customize
 
 **Settings > Circle to Search**:
@@ -245,7 +249,7 @@ looked; **Check now** looks at once, on request.
 
 ## Settings and config file
 
-Settings (tray icon, left-click) has a title bar with search (`Ctrl+K` or `Ctrl+F`), a collapsible sidebar (`Ctrl+B`), and page cards for General, Appearance, Circle to Search (with Text reading), AI and Search, Translate, Capture (Snip, Video, Audio and Studio tabs), Shortcuts, Privacy & data (with History), Extensions, About and Labs. It works with the keyboard too: `Tab` / `Shift+Tab` move through the
+Settings (tray icon, left-click) has a title bar with search (`Ctrl+K` or `Ctrl+F`), a collapsible sidebar (`Ctrl+B`), and page cards for General, Appearance, Circle to Search (with Text reading), AI and Search, Translate, Capture (Snip, Video, Audio and Studio tabs), Shortcuts, Privacy & data (with History), Extensions, Labs and About. It works with the keyboard too: `Tab` / `Shift+Tab` move through the
 sidebar and the page, `Enter` / `Space` press, the arrow keys change a choice, `Esc` closes a menu or
 a question. It writes a plain TOML file you may
 also edit by hand:
