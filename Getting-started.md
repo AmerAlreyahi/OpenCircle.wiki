@@ -5,7 +5,8 @@
 Download the installer from the [Releases](https://github.com/AmerAlreyahi/OpenCircle/releases)
 page (see the [README](https://github.com/AmerAlreyahi/OpenCircle/blob/main/README.md#install)).
 
-- **Windows, Microsoft Store:** [Open Circle](https://apps.microsoft.com/detail/9P2SD5QMXQ35); the Store installs it and keeps it up to date.
+- **Windows, Microsoft Store:** [Open Circle](https://apps.microsoft.com/detail/9P2SD5QMXQ35); the Store installs it and keeps it up to date. Press **Open** in the Store
+  when it is done.
 - **Windows, Setup:** run `OpenCircle-Setup-<version>-x64.exe` and click **Install
   OpenCircle** (Windows asks for permission once). **Customize install** picks
   another folder. At the end choose whether OpenCircle starts with Windows, then
@@ -130,9 +131,7 @@ After that, reading text works offline. On Windows, Arabic and pages that mix
 two languages are read line by line, each line by the reader that suits it:
 Copy text spins while the screen is still being read (its tooltip counts the
 lines), unread lines show the busy cursor, and a reader you need but don't have
-is offered for the script it found. On a fresh Windows install the
-[Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)
-may be needed; OpenCircle tells you if it is.
+is offered for the script it found.
 
 <p align="center">
   <img src="images/select-text.png" alt="Select text: words are highlighted on a page, with the bottom bar under the selection." width="800">
@@ -210,6 +209,11 @@ one picture).
 - **Text reading**: choose the text-reading engine and options.
 
 **Settings > Appearance** has 12 theme cards (pick a card: it sets the theme and its light or dark mode; until you pick one, OpenCircle follows Windows) and the Active Look screen borders shown while OpenCircle is open (Sapphire Glow is the default; the same colours outline a snip area), or Custom: your own colours, glow, dim, corners and a screen edge per mode.
+
+**Glass** (same page): the bars, menus and cards show a soft blur of what is behind them, in your theme's colour. **How solid**
+goes from 0 % (see-through) to 100 % (solid colour); **Widget style** shows the buttons in groups or the whole bar as one piece.
+The record bar, messages and other small windows over your apps are glass on Windows 10 (version 1809 or later) and Windows 11,
+and solid on Linux, on battery saver, or with transparency turned off in Windows.
 
 **Settings > General > Tips**: turn one-time hints on or off (**Show tips**), or open the **What can I do?** card (also opened by `F1` in any OpenCircle window, or from the tray menu).
 

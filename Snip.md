@@ -9,7 +9,7 @@ Take a screenshot, mark it up, and paste it into an AI chat or any app in second
 ## How to
 
 1. Press `Alt+A`. The screen freezes and a glow round its edge shows it is captured.
-2. Hover a window and click it, or drag to draw your own area. Roll the mouse wheel up to step out from the window to the whole screen under the pointer (click takes it; wheel down steps back in). `Enter` takes the full screen.
+2. Hover a window and click it, or drag to draw your own area. Roll the mouse wheel up to step out from the window to the whole screen under the pointer (click takes it; wheel down steps back in). `Enter` takes the full screen. In a hurry: `Ctrl+C` copies what is outlined and closes Snip, no click needed.
 3. The toolbar opens beside the picked area. Nothing is copied until you press `Ctrl+C` or **Copy** (Settings > Capture > Snip > **Copy when picked** copies at the pick).
 4. Mark it up if you like: click a tool, then drag on the picture.
 5. Press **Copy** to copy it again with your marks, or **Save** to write it to a file. `Esc` closes the toolbar.
@@ -73,7 +73,7 @@ All tool keys are in [Snip and annotate](Snip-and-annotate).
 
 - On Wayland there is no window list: drag an area, or click to take the screen under the pointer. Long capture there shows the page so far in a small pop-up beside the area. See [Linux notes](Linux-notes).
 - Share is Windows only.
-- Long capture scrolls down only, and an area across screens is captured on the screen that holds most of it.
+- Long capture on Wayland grows down only when the area fills the screen (its pop-up covers the top). An area across screens is captured on the screen that holds most of it.
 - Steps hold up to 12 captures and live in memory only.
 
 ---

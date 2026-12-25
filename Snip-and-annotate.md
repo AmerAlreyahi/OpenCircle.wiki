@@ -17,14 +17,15 @@ screen freezes and a glow around its edge shows it is captured. Then:
 - **Hover** a window: its whole frame is outlined, with its name and size. Click
   to take it. Scroll the wheel down to outline a part of it instead (a toolbar,
   a panel, a button; Windows), and back up to step out to the window.
+  `Ctrl+C` over the outlined area copies it and closes Snip, without a click.
 - **Drag** to draw your own area; its exact size is shown. Edges snap to windows
   and their parts; hold `Shift` to place them freely.
 - **Press `Enter`** for the full screen (the screen under the pointer;
   `Shift+Enter` takes all screens as one picture). An area may cross screens.
 
 The capture widget, at the main bar's spot (bottom centre by default; drag it by
-its grip), chooses what the pick is for: **Picture | Video | Audio**, with **Back**,
-**Capture** (**Record** for Video and Audio) and a close **x**. Press `P`, `V` or
+its grip), chooses what the pick is for: **Picture | Video | Audio**, with
+**Capture** (**Record** for Video and Audio) and a close **x**; `Esc` goes back to the main bar. Press `P`, `V` or
 `A`, or `Tab` to go to the next one. Every pick starts on **Picture**. **Video** and **Audio** start a recording: see
 [Record video and audio](#record-video-and-audio).
 
@@ -211,7 +212,8 @@ On Wayland a file can't be dropped on the window yet (use `Ctrl+O` or `Ctrl+V`).
 For a page taller than the screen: pick the area, then the **Long capture** button (before More).
 Scroll the page yourself (wheel, scrollbar or keys); OpenCircle stitches what
 passes through the area into one tall image and shows the whole page so far
-beside it. Scrolling back up adds nothing twice, and bars that stay put (a site's
+beside it. Start anywhere in the page: scroll down, up, or both in any order, and
+the picture grows at both ends. Going over the same part again adds nothing twice, and bars that stay put (a site's
 header, a chat's message box) are kept once. **Copy** or **Save** finishes it.
 
 <p align="center">

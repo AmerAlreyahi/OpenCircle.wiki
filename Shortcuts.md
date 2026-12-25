@@ -31,7 +31,10 @@ Search on that screen. Drag it to move it: it stays where you drop it, on any
 screen, and the tools open towards the side with more room. To put it away, drag it
 onto the **x** that shows at the top centre while you drag (**Undo** in the message
 brings it back); `Esc` during a drag leaves it where it was. It is hidden during
-captures and over full-screen apps and games.
+captures and over full-screen apps and games. **Touch button size** (S, M, L, XL
+or Auto) sizes the button and its tools apart from Widget size; Auto, the default,
+goes by the screen's size and scale: M on laptops and 1080p, larger on a bigger
+desktop screen.
 
 The Start menu or app list also has a **Circle to Search** entry (Windows Setup
 and Microsoft Store, `.deb`, `.rpm`, the one-command Linux install): pin it to
@@ -76,7 +79,7 @@ chose yourself stays. On KDE Plasma, which remembers a key it already stored, ch
 Snip also opens from the tray menu (**Snip**), the bar's Snip button, and with
 `opencircle run snip`. The colour picker and ruler have no default key, because
 no combination is free on every PC; give them one in **Settings > Shortcuts**.
-In the capture widget, `P`, `V` and `A` choose Picture, Video or Audio and `Tab` goes to the next (after a pick the same letters are the tool keys). While Snip is open: `Enter` full screen (`Shift+Enter` all screens), `Esc` steps back one level (a drag is cancelled, a chosen Video or Audio mode goes back to the pick, the 3-2-1 goes back to the pick, a plain pick screen closes), arrows nudge the area. After a pick: `Ctrl+C` copies,
+In the capture widget, `P`, `V` and `A` choose Picture, Video or Audio and `Tab` goes to the next (after a pick the same letters are the tool keys). While Snip is open: `Enter` full screen (`Shift+Enter` all screens), `Esc` steps back one level (a drag is cancelled, a chosen Video or Audio mode goes back to the pick, the 3-2-1 goes back to the pick, a plain pick screen closes), arrows nudge the area; `Ctrl+C` copies the outlined window, part or screen at once and closes Snip. After a pick: `Ctrl+C` copies,
 `Ctrl+S` saves, `Ctrl+Z` undo, `Ctrl+Y` or `Ctrl+Shift+Z` redo, `Ctrl+V` pastes a picture on the clipboard as an image, else its text
 (into the text being typed, else as a new text), `Ctrl+Enter` adds to steps, `Ctrl+P` pins. The tool keys are in
 [Snip and annotate](Snip-and-annotate).
